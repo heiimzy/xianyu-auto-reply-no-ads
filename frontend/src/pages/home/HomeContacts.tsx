@@ -1,15 +1,13 @@
-/** 在公开首页广告下方展示与「关于」页面相同的联系方式和二维码。 */
+/** 在公开首页展示与「关于」页面相同的联系方式和二维码。 */
 import { useEffect, useState } from 'react'
-import { Gift, Loader2, MessageCircle, Users, X } from 'lucide-react'
+import { Loader2, MessageCircle, Users, X } from 'lucide-react'
 import { getQrcodeUrl } from '@/api/settings'
 import { useUIStore } from '@/store/uiStore'
 
 const CONTACTS = [
-  { key: 'wechat', label: '微信群', description: '扫码加入微信交流群', icon: MessageCircle, color: 'text-green-500', hover: 'hover:border-green-400', fallback: 'https://xy.zhinianboke.com/static/qrcode/wechat-group.png' },
-  { key: 'qq', label: 'QQ群', description: '扫码加入QQ交流群', icon: Users, color: 'text-blue-500', hover: 'hover:border-blue-400', fallback: 'https://xy.zhinianboke.com/static/qrcode/qq-group.jpg' },
-  { key: 'wechat_official', label: '微信公众号', description: '关注公众号发送 最新源码 获取最新代码', icon: MessageCircle, color: 'text-green-600', hover: 'hover:border-green-500', fallback: 'https://xy.zhinianboke.com/static/qrcode/wechat-official-group.jpg' },
-  { key: 'telegram', label: 'Telegram', description: '扫码加入Telegram群', icon: MessageCircle, color: 'text-blue-400', hover: 'hover:border-blue-400', fallback: 'https://xy.zhinianboke.com/static/qrcode/telegram-group.png' },
-  { key: 'reward', label: '赞赏支持', description: '如果觉得好用，请作者喝杯咖啡', icon: Gift, color: 'text-red-500', hover: 'hover:border-red-400', fallback: 'https://xy.zhinianboke.com/static/qrcode/reward-group.png' },
+  { key: 'wechat', label: '微信群', description: '扫码加入微信交流群', icon: MessageCircle, color: 'text-green-500', hover: 'hover:border-green-400' },
+  { key: 'qq', label: 'QQ群', description: '扫码加入QQ交流群', icon: Users, color: 'text-blue-500', hover: 'hover:border-blue-400' },
+  { key: 'telegram', label: 'Telegram', description: '扫码加入Telegram群', icon: MessageCircle, color: 'text-blue-400', hover: 'hover:border-blue-400' },
 ] as const
 
 type ContactKey = (typeof CONTACTS)[number]['key']
@@ -27,9 +25,7 @@ function resolveImageUrl(value: string): string | null {
 
 export function HomeContacts() {
   const { addToast } = useUIStore()
-  const [images, setImages] = useState<Record<ContactKey, string>>(() =>
-    Object.fromEntries(CONTACTS.map((contact) => [contact.key, contact.fallback])) as Record<ContactKey, string>,
-  )
+  const [images, setImages] = useState<Partial<Record<ContactKey, string>>>({})
   const [loading, setLoading] = useState(true)
   const [failedImages, setFailedImages] = useState<Set<ContactKey>>(new Set())
   const [preview, setPreview] = useState<ContactImage | null>(null)
@@ -43,18 +39,18 @@ export function HomeContacts() {
       try {
         const result = await getQrcodeUrl(contact.key)
         if (result.success && result.data?.image_url) {
-          return { key: contact.key, url: resolveImageUrl(result.data.image_url) || contact.fallback }
+          return { key: contact.key, url: resolveImageUrl(result.data.image_url) }
         }
-        return { key: contact.key, url: contact.fallback }
+        return { key: contact.key, url: null }
       } catch {
-        return { key: contact.key, url: contact.fallback, failed: true }
+        return { key: contact.key, url: null, failed: true }
       }
     })).then((results) => {
       if (!active) return
-      setImages(Object.fromEntries(results.map((item) => [item.key, item.url])) as Record<ContactKey, string>)
+      setImages(Object.fromEntries(results.filter((item) => item.url).map((item) => [item.key, item.url as string])))
       const failures = results.filter((item) => 'failed' in item)
       if (failures.length) {
-        addToast({ type: 'error', message: `获取${failures.map((item) => CONTACTS.find((contact) => contact.key === item.key)?.label).filter(Boolean).join('、')}二维码失败，正在显示默认联系方式` })
+        addToast({ type: 'error', message: `获取${failures.map((item) => CONTACTS.find((contact) => contact.key === item.key)?.label).filter(Boolean).join('、')}二维码失败` })
       }
       setLoading(false)
     })
@@ -63,9 +59,9 @@ export function HomeContacts() {
   }, [addToast])
 
   const openPreview = (contact: (typeof CONTACTS)[number]) => {
-    const url = resolveImageUrl(images[contact.key])
+    const url = images[contact.key] ? resolveImageUrl(images[contact.key] as string) : null
     if (!url) {
-      addToast({ type: 'error', message: `${contact.label}二维码地址无效` })
+      addToast({ type: 'error', message: `${contact.label}二维码未配置` })
       return
     }
     setPreview({ key: contact.key, label: contact.label, url })
@@ -77,7 +73,7 @@ export function HomeContacts() {
       <div className="mb-3">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">联系方式</h2>
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CONTACTS.map((contact) => {
           const Icon = contact.icon
           return (
@@ -95,7 +91,7 @@ export function HomeContacts() {
                 >
                   {failedImages.has(contact.key) ? (
                     <span className="flex h-full items-center justify-center px-3 text-sm text-slate-500 dark:text-slate-400">二维码加载失败</span>
-                  ) : (
+                  ) : images[contact.key] ? (
                     <img
                       src={images[contact.key]}
                       alt={`${contact.label}二维码`}
@@ -103,6 +99,8 @@ export function HomeContacts() {
                       className="h-full w-full object-cover object-center"
                       onError={() => setFailedImages((previous) => new Set(previous).add(contact.key))}
                     />
+                  ) : (
+                    <span className="flex h-full items-center justify-center px-3 text-sm text-slate-400 dark:text-slate-500">二维码未配置</span>
                   )}
                 </button>
                 <p className="mt-3 min-h-10 text-sm text-slate-500 dark:text-slate-400">{contact.description}</p>

@@ -8,7 +8,7 @@ from typing import NamedTuple
 
 from sqlalchemy import select
 
-from app.services.advertisement_orders import payment_expired
+from app.services.payment_timeout import payment_expired
 from app.services.alipay_service import AlipayService
 from app.services.payment_checkout_service import PaymentCheckoutService
 from app.services.payment_config_service import CHANNEL_ZZCODE

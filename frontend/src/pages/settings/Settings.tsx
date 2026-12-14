@@ -201,11 +201,9 @@ export function Settings() {
         settings={settings}
         setSettings={setSettings}
         paymentSaving={actions.saving('payment')}
-        adPriceSaving={actions.saving('adPrice')}
         withdrawSaving={actions.saving('withdraw')}
         distributionSaving={actions.saving('distribution')}
         onPaymentSave={() => void actions.savePayment()}
-        onAdPriceSave={(payload) => void actions.saveAdPrices(payload)}
         onWithdrawSave={() => void actions.saveWithdraw()}
         onDistributionSave={() => void actions.saveDistribution()}
       />}

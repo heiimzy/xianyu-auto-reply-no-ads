@@ -19,7 +19,6 @@ from . import (
     admin_settlements,
     admin_fund_flows,
     admin_payment_orders,
-    advertisements,
     ai,
     ai_listing,
     announcements,
@@ -188,7 +187,6 @@ api_router.include_router(popup_announcements.router, prefix="/popup-announcemen
 api_router.include_router(site_message_templates.router)
 api_router.include_router(site_message_notifications.router)
 api_router.include_router(feedback.router, prefix="/feedbacks", tags=["反馈管理"])
-api_router.include_router(advertisements.router, prefix="/advertisements", tags=["广告管理"])
 api_router.include_router(auto_reply_logs.router, tags=["消息日志"])
 api_router.include_router(account_login_logs.router, tags=["账号登录日志"])
 api_router.include_router(user_login_logs.router, tags=["用户登录日志"])

@@ -20,7 +20,6 @@ from app.services.payment_config_service import (
     normalize_pay_types,
 )
 from app.services.system_setting_service import SENSITIVE_KEYS, SystemSettingService
-from common.services.advertisement_types import AD_PRICE_DEFAULTS, parse_ad_price
 from common.services.auth_security_policy import (
     AUTH_SECURITY_DEFAULTS,
     normalize_security_setting,
@@ -133,12 +132,6 @@ def _normalize_setting_value(key: str, raw_value: str) -> tuple[str, str | None]
             return value, "禁止提现开关仅接受开启或关闭"
     if key in _TRIMMED_SETTING_KEYS:
         value = value.strip()
-
-    if key in AD_PRICE_DEFAULTS:
-        try:
-            parse_ad_price(value)
-        except ValueError as exc:
-            return value, str(exc)
 
     if key == PASSWORD_LOGIN_MODE_KEY:
         value = value.strip().lower()

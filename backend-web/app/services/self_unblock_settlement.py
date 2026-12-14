@@ -7,7 +7,7 @@ from decimal import Decimal
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.services.advertisement_orders import payment_expired
+from app.services.payment_timeout import payment_expired
 from app.services.payment_config_service import CHANNEL_ZZCODE
 from common.models.recharge_order import (
     UNBLOCK_ALREADY_ACTIVE,

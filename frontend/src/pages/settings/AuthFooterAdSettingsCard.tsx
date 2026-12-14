@@ -16,7 +16,7 @@ export function AuthFooterAdSettingsCard({ settings, saving, onChange, onSave }:
       <div className="vben-card-header flex items-center justify-between gap-3">
         <h2 className="vben-card-title">
           <Megaphone className="w-4 h-4 text-blue-500" />
-          底部广告设置
+          页脚自定义设置
         </h2>
         <button onClick={onSave} disabled={saving} className="btn-ios-primary">
           {saving ? <ButtonLoading /> : <Save className="w-4 h-4" />}
@@ -29,11 +29,11 @@ export function AuthFooterAdSettingsCard({ settings, saving, onChange, onSave }:
         </p>
 
         <div className="input-group">
-          <label className="input-label">底部广告 HTML</label>
+          <label className="input-label">页脚自定义 HTML</label>
           <textarea
             value={settings['auth.footer_ad_html']}
             onChange={(event) => onChange('auth.footer_ad_html', event.target.value)}
-            placeholder="请输入底部广告 HTML"
+            placeholder="请输入页脚自定义 HTML"
             rows={5}
             className="input-ios min-h-[132px] resize-y"
           />

@@ -1,38 +1,10 @@
-# 闲鱼自动回复系统
+# 闲鱼自动回复系统（去广告修改版）
+
+> 本仓库基于 [zhinianboke/xianyu-auto-reply](https://github.com/zhinianboke/xianyu-auto-reply) 修改：移除了广告管理子系统、启动器推广模块及相关的远程推广内容拉取逻辑，其余功能保持不变。修改遵循原项目 AGPL-3.0 协议，原 LICENSE 保留。
 
 基于 FastAPI + React + MySQL + Redis + Playwright 的闲鱼多账号自动化系统。
 
 主系统负责账号管理、消息收发、自动回复、自动发货、商品发布与后台管理；`promotion` 子项目负责返佣账号、选品规则、素材库、发布规则、删除规则和相关修复任务。
-
-## 演示网站，注册即可直接使用
-
-
-[https://xy.zhinianboke.com/](https://xy.zhinianboke.com/)
-
-
-
-## 🔴 说明
-
-> **🔴 诚邀各位开发者提交pr，完善系统**
->
-> **🔴 承接各类项目定制，各类项目均可，有需要可联系，另外我菜，不一定都会**
-
-## 🔴 最新源码地址(建议转存)
-
-> 🔴 我用夸克网盘给你分享了「自动发货」，点击链接或复制整段内容，打开「夸克网盘APP」即可获取。
-> 
-> 🔴 /~79313YhCQU~:/
-> 
-> 🔴 **链接：https://pan.quark.cn/s/af567356cba7**
-
-## 交流群
-
-| 微信群 | QQ群 | 微信公众号 | Telegram | 赞赏支持 |
-|:---:|:---:|:---:|:---:|:---:|
-| ![微信群](https://xy.zhinianboke.com/static/qrcode/wechat-group.png) | ![QQ群](https://xy.zhinianboke.com/static/qrcode/qq-group.jpg) | ![微信公众号](https://xy.zhinianboke.com/static/qrcode/wechat-official-group.jpg) | ![Telegram](https://xy.zhinianboke.com/static/qrcode/telegram-group.png) | ![赞赏支持](https://xy.zhinianboke.com/static/qrcode/reward-group.png) |
-| 扫码加好友拉微信交流群 | 扫码加入QQ交流群 | 关注公众号发送"最新源码"获取最新代码 | 扫码加入Telegram群 | 如果觉得好用，请作者喝杯咖啡 |
-
-如群二维码过期，请关注公众号获取最新群链接。
 
 ---
 
@@ -57,7 +29,7 @@
 | 定时任务 | 系统任务间隔配置、启停、手动执行及安全频率检查 |
 | 日志查询 | 注册、登录（支持结果筛选）、邮件、安全、回复、发货、发布与风控日志（安全日志自动保留最近 20 天） |
 | 请求日志 | 网页接口的请求参数、响应参数与文件元数据记录 |
-| 系统管理 | 系统设置（含充值注册、提现开关与提现手续费配置）、首页自助解封、公告、反馈、广告管理（未到期和申请用户筛选、用户展示及到期日排序）、站内信模板及批量发送、个人收件箱与支付充值 |
+| 系统管理 | 系统设置（含充值注册、提现开关与提现手续费配置）、首页自助解封、公告、反馈、站内信模板及批量发送、个人收件箱与支付充值 |
 | 服务维护 | 使用管理员分销秘钥查询服务状态、在线账号与全局总数，以及重启三个后端服务 |
 | 仪表盘 | 管理员全局、今日及本人统计按查询来源独立加载，提供订单金额趋势 |
 | 远程接口 | Token 远程获取、账号查询、Cookie 同步、商品发布、订单及消息日志查询 |

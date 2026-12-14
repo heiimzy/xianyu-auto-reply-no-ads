@@ -21,7 +21,6 @@ from app.services.payment_config_service import (
     is_withdraw_disabled,
 )
 from common.models.system_setting import SystemSetting
-from common.services.advertisement_types import AD_PRICE_DEFAULTS, parse_ad_price
 from common.services.auth_security_policy import (
     AUTH_SECURITY_DEFAULTS,
     AUTH_SECURITY_GROUP,
@@ -77,7 +76,7 @@ DEFAULT_DISCLAIMER_CONTENT = (
 
 DEFAULT_LOGIN_SYSTEM_TITLE = "高效专业的\n闲鱼自动化管理平台"
 DEFAULT_LOGIN_SYSTEM_DESCRIPTION = "自动回复、智能客服、订单管理、数据分析，一站式解决闲鱼运营难题"
-DEFAULT_AUTH_FOOTER_AD_HTML = "© 2026 划算云服务器 ·<a href=\"http://www.hsykj.com\" target=\"_BLANK\">www.hsykj.com</a>"
+DEFAULT_AUTH_FOOTER_AD_HTML = ""
 
 RECHARGE_REGISTRATION_DEFAULTS = {
     RECHARGE_REGISTRATION_ENABLED_KEY: ("false", "是否开启充值注册"),
@@ -86,7 +85,6 @@ RECHARGE_REGISTRATION_DEFAULTS = {
 
 DEFAULT_SYSTEM_SETTINGS: dict[str, tuple[str, str | None]] = {
     **AUTH_SECURITY_DEFAULTS,
-    **AD_PRICE_DEFAULTS,
     **PAYMENT_SETTING_DEFAULTS,
     **RECHARGE_REGISTRATION_DEFAULTS,
     WITHDRAW_DISABLED_KEY: ("true", "是否禁止提交新的提现申请"),
@@ -175,10 +173,6 @@ NO_ESCAPE_KEYS = {
     "zzcode.notify_url",
     "zzcode.return_url",
     "zzcode.pay_types",
-    "ad_price.carousel",
-    "ad_price.text",
-    "ad_price.home_carousel",
-    "ad_price.home_text",
     "withdraw.notify_email",
     "withdraw.min_amount",
     WITHDRAW_DISABLED_KEY,
@@ -331,8 +325,6 @@ class SystemSettingService:
             raise ValueError("敏感设置不能通过通用接口修改")
         if key == WITHDRAW_FEE_RATE_KEY:
             value = normalize_withdraw_fee_rate(value)
-        if key in AD_PRICE_DEFAULTS:
-            parse_ad_price(value)
         if key in AUTH_SECURITY_DEFAULTS or key in RECHARGE_REGISTRATION_DEFAULTS:
             await self.set_settings({key: (value, description)})
             return
@@ -390,8 +382,6 @@ class SystemSettingService:
         for key, (value, description) in settings.items():
             if key == WITHDRAW_FEE_RATE_KEY:
                 value = normalize_withdraw_fee_rate(value)
-            if key in AD_PRICE_DEFAULTS:
-                parse_ad_price(value)
             if key in AUTH_SECURITY_DEFAULTS:
                 value = security_updates[key]
             normalized_settings[key] = (value, description)
